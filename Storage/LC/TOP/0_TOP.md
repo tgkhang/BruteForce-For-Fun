@@ -173,8 +173,8 @@ If I had to restart doing LeetCode practice and build my basics from 0 in 2025, 
 
 ## Tree & Graph (including BFS/DFS/Topological Sort)
 
-- [ ] Alien Dictionary (269)
-- [ ] Validate Binary Search Tree (98)
+- [ ] Alien Dictionary (269) (require subscribe)
+- [x] Validate Binary Search Tree (98)
 - [ ] Redundant Connection II (685)
 - [ ] Kth Ancestor of a Tree Node (1483)
 - [ ] Surrounded Regions (130)

@@ -12,6 +12,7 @@
 | `DP.cpp` | Dynamic programming, prefix sums |
 | `BinarySearch.cpp` | Binary search |
 | `LinkedList.cpp` | Linked lists |
+| `BST.cpp` | Binary trees / binary search trees |
 | `JS.js` | JavaScript solutions |
 | `TOP/0_TOP.md` | Must-try problem checklist |
 
