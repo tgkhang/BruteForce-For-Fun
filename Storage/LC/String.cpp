@@ -711,3 +711,50 @@ int main() {
     cout << countPalindromicSubsequence(s) << endl;
     return 0;
 }
+
+/**
+ * =================================================================================================
+ * 2243. Calculate Digit Sum of a String
+ * =================================================================================================
+ */
+
+// c1: simulate with helper
+class Solution {
+   public:
+    string sumDigit(string s) {
+        int t = 0;
+        for (auto i : s)
+            t += i - '0';
+
+        return to_string(t);
+    }
+
+    string digitSum(string s, int k) {
+        while (s.length() > k) {
+            string tmp = "";
+            for (int i = 0; i < s.length(); i += k) {
+                tmp += sumDigit(s.substr(i, k));
+            }
+            s = tmp;
+        }
+        return s;
+    }
+};
+
+// c2: sum in place, no substr
+class Solution {
+   public:
+    string digitSum(string s, int k) {
+        while (s.size() > k) {
+            string next;
+            for (int i = 0; i < s.size(); i += k) {
+                int sum = 0;
+                for (int j = i; j < s.size() && j < i + k; ++j)
+                    sum += s[j] - '0';
+                next += to_string(sum);
+            }
+            s = move(next);
+        }
+        return s;
+    }
+};

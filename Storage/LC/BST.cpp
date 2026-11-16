@@ -44,6 +44,9 @@ class Solution {
 };
 
 // c2: inorder traversal must be strictly increasing
+/**
+ * tranverrsal to a strng them check it increasing
+ */
 class Solution {
    public:
     bool isValidBST(TreeNode* root) {

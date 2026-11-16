@@ -173,7 +173,7 @@ If I had to restart doing LeetCode practice and build my basics from 0 in 2025, 
 
 ## Tree & Graph (including BFS/DFS/Topological Sort)
 
-- [ ] Alien Dictionary (269) (require subscribe)
+- [ ] Alien Dictionary (269) (require subscription)
 - [x] Validate Binary Search Tree (98)
 - [ ] Redundant Connection II (685)
 - [ ] Kth Ancestor of a Tree Node (1483)
@@ -184,7 +184,7 @@ If I had to restart doing LeetCode practice and build my basics from 0 in 2025, 
 
 - [x] Maximum Product Subarray (152)
 - [x] Largest Number (179)
-- Strong Password Checker (420)
+- [x] Strong Password Checker (420)
 - [ ] Valid Parenthesis String (678)
 - [x] Remove K Digits (402)
 - [ ] Maximum Number of Events That Can Be Attended (1353)
@@ -195,7 +195,6 @@ If I had to restart doing LeetCode practice and build my basics from 0 in 2025, 
 
 ## Math & Number Theory
 
-- [ ] Integer to English Words (273)
 - [ ] Find the Closest Palindrome (564)
 - [ ] Prime Palindrome (866)
 - [x] Pow(x, n) (50)
@@ -220,7 +219,7 @@ If I had to restart doing LeetCode practice and build my basics from 0 in 2025, 
 
 - [x] Rotate List (61)
 - [ ] All O`one Data Structure (432)
-- [ ] Insert into a Sorted Circular Linked List (708)
+- [ ] Insert into a Sorted Circular Linked List (708) (require subscription)
 - [ ] Design Linked List (707)
 - [ ] Design Twitter (355)
 
