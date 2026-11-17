@@ -71,6 +71,40 @@ int main() {
 
 /**
  * =================================================================================================
+ * 69. Sqrt(x)
+ * =================================================================================================
+ */
+
+// c1: binary search the largest mid with mid * mid <= x, O(log x)
+class Solution {
+   public:
+    int mySqrt(int x) {
+        long long left = 0, right = x, ans = 0;
+        while (left <= right) {
+            long long mid = left + (right - left) / 2;
+            if (mid * mid <= x) {
+                ans = mid;
+                left = mid + 1;
+            } else
+                right = mid - 1;
+        }
+        return (int)ans;
+    }
+};
+
+// c2: linear scan, O(sqrt x)
+class Solution {
+   public:
+    int mySqrt(int x) {
+        long long i = 0;
+        while ((i + 1) * (i + 1) <= x)
+            ++i;
+        return (int)i;
+    }
+};
+
+/**
+ * =================================================================================================
  * 3453. Separate Squares I
  * =================================================================================================
  */

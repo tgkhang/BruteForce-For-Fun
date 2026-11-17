@@ -725,16 +725,14 @@ class Solution {
         int t = 0;
         for (auto i : s)
             t += i - '0';
-
         return to_string(t);
     }
 
     string digitSum(string s, int k) {
         while (s.length() > k) {
             string tmp = "";
-            for (int i = 0; i < s.length(); i += k) {
+            for (int i = 0; i < s.length(); i += k)
                 tmp += sumDigit(s.substr(i, k));
-            }
             s = tmp;
         }
         return s;
