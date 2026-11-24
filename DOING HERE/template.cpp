@@ -65,7 +65,7 @@ void output_vector(const T &v,  int start = -1, int end = -1)
 
 #define all(a) a.begin(), a.end()
 #define rall(v) v.rbegin(), v.rend()
-#define sz(x) (int)(x).size() // ??
+#define sz(x) (int)(x).size()
 
 void run_case()
 {

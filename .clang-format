@@ -1,0 +1,43 @@
+# C++ formatting for this repo (used by VS Code C/C++ extension: clang-format)
+BasedOnStyle: Google
+Language: Cpp
+
+# --- Indentation ---
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+AccessModifierOffset: -4          # public:/private: flush with "class"
+IndentCaseLabels: true
+NamespaceIndentation: None
+
+# --- Line length: wrap only lines longer than 120 chars ---
+# (ColumnLimit 0 = "never wrap" wrongly splits enums: { RED,<newline> BLACK })
+ColumnLimit: 120
+
+# --- if/for/while without { } : body goes on its own line, indented ---
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Inline   # one-liners inside a class are OK
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: All
+
+# --- Braces: { on the same line ---
+BreakBeforeBraces: Attach
+
+# --- Pointers: Node* x ---
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# --- Comments / blank lines ---
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 2
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+ReflowComments: false             # don't touch your ASCII-art comments
+
+# --- Misc ---
+SortIncludes: false               # keep #include order (bits/stdc++.h first)
+IncludeBlocks: Preserve

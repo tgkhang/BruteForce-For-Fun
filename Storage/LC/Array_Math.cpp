@@ -196,7 +196,7 @@ int main() {
 
 // c1: brute force
 class Solution {
-   public:
+public:
     int support1(long long x) {
         int count = 0;
         x = abs(x);
@@ -224,7 +224,7 @@ class Solution {
 
 // c2: count per digit position, O(log n)
 class Solution {
-   public:
+public:
     int countDigitOne(int n) {
         long long res = 0;
         for (long long place = 1; place <= n; place *= 10) {
@@ -574,7 +574,7 @@ int main() {
  */
 
 class Solution {
-   public:
+public:
     int countServers(vector<vector<int>>& grid) {
         int n = grid.size();
         int m = grid[0].size();
@@ -665,49 +665,75 @@ int minOperations(vector<int>& nums) {
  * =================================================================================================
  */
 
-class Solution {
-   public:
-    int longestMonotonicSubarray(vector<int>& nums) {
-        int n = nums.size();
-        int inc = 1, dec = 1, ans = 1;
+int longestMonotonicSubarray1(vector<int>& nums) {
+    int n = nums.size();
+    int inc = 1, dec = 1, ans = 1;
 
-        for (int i = 1; i < n; ++i) {
-            if (nums[i] > nums[i - 1])
-                inc = inc + 1, dec = 1;  // break dec subarray
-            else if (nums[i] < nums[i - 1])
-                dec = dec + 1, inc = 1;  // break inc subarray
-            else
-                inc = dec = 1;  // equal breaks both
-            ans = max(ans, max(inc, dec));
-        }
-        return ans;
+    for (int i = 1; i < n; ++i) {
+        if (nums[i] > nums[i - 1])
+            inc = inc + 1, dec = 1;  // break dec subarray
+        else if (nums[i] < nums[i - 1])
+            dec = dec + 1, inc = 1;  // break inc subarray
+        else
+            inc = dec = 1;  // equal breaks both
+        ans = max(ans, max(inc, dec));
     }
-};
+    return ans;
+}
 
 // i missunderstanding so i create another version harder is not continuous array, like LCS
-class Solution {
-   public:
-    int longestMonotonicSubarray(vector<int>& nums) {
-        int n = nums.size();
-        // dd1 increase, dd2 deccrease
-        vector<int> dd1(n, 1), dd2(n, 1);
 
-        for (int i = 1; i < n; ++i) {
-            for (int j = 0; j < i; ++j) {
-                if (nums[j] < nums[i])  // increase
-                    dd1[i] = max(dd1[i], dd1[j] + 1);
-                if (nums[j] > nums[i])  // decrease
-                    dd2[i] = max(dd2[i], dd2[j] + 1);
-            }
+int longestMonotonicSubarray2(vector<int>& nums) {
+    int n = nums.size();
+    // dd1 increase, dd2 deccrease
+    vector<int> dd1(n, 1), dd2(n, 1);
+
+    for (int i = 1; i < n; ++i) {
+        for (int j = 0; j < i; ++j) {
+            if (nums[j] < nums[i])  // increase
+                dd1[i] = max(dd1[i], dd1[j] + 1);
+            if (nums[j] > nums[i])  // decrease
+                dd2[i] = max(dd2[i], dd2[j] + 1);
         }
-
-        for (auto i : dd1) cout << i << " ";
-        cout << endl;
-        for (auto i : dd2) cout << i << " ";
-
-        int res = 1;
-        for (int i = 0; i < n; ++i)
-            res = max({res, dd1[i], dd2[i]});
-        return res;
     }
-};
+
+    for (auto i : dd1)
+        cout << i << " ";
+    cout << endl;
+    for (auto i : dd2)
+        cout << i << " ";
+
+    int res = 1;
+    for (int i = 0; i < n; ++i)
+        res = max({res, dd1[i], dd2[i]});
+    return res;
+}
+
+/**
+ * =================================================================================================
+ * 3411. Maximum Subarray With Equal Products
+ * =================================================================================================
+ */
+
+int maxLength(vector<int>& a) {
+    int n = a.size();
+    int res = 2;
+
+    for (int i = 0; i < n; ++i) {
+        long long prod = 1, g = 0, l = 1;
+
+        for (int j = i; j < n; ++j) {
+            long long t = a[j];
+            if (prod > LLONG_MAX / t)
+                break;
+            prod *= t;
+            g = __gcd(g, t);
+            l = l / __gcd(l, t) * t;
+
+            if (prod == l * g)
+                res = max(res, j - i + 1);
+        }
+    }
+
+    return res;
+}
