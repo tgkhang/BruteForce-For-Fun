@@ -9,17 +9,10 @@ using namespace std;
 #define pb(x) push_back(x)
 #define ppb(x) pop_back(x)
 #define FOR1(i, a, b) for (ll i = a; i < b; ++i)
-#define FOR2(i, a, b) for (ll i = a; i > b; --i)
-#define FOR3(i, a, b) for (ll i = a; i <= b; ++i)
-#define FOR4(i, a, b) for (ll i = a; i >= b; --i)
-// note not declare var i and cal for1,2 at same time
 #define EACH(x, a) for (auto& x : a)
 #define jj "\n"
 #define debug printf("I am here\n")
 #define space printf(" ")
-
-#define max3(a, b, c) max(a, b) > max(b, c) ? max(a, b) : max(b, c)
-#define min3(a, b, c) min(a, b) < min(b, c) ? min(a, b) : min(b, c)
 
 typedef long long ll;
 typedef long double ld;
@@ -37,27 +30,18 @@ void run_case() {
     cin >> n;
     vector<ll> a(n);
     FOR1(i, 0, n)
-    cin >> a[i];
+        cin >> a[i];
 
     sort(all(a));
-
     ll median = a[n / 2];
 
     ll res = 0;
-    FOR1(i, 0, n) {
+    FOR1(i, 0, n)
         res += abs(a[i] - median);
-    }
+
     cout << res << jj;
 }
 
-void run_with_t() {
-    int t;
-    cin >> t;
-    while (t--) {
-        run_case();
-        // cout << jj;
-    }
-}
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(0);
@@ -67,8 +51,6 @@ int main() {
     freopen("input.inp", "r", stdin);
 // freopen("output.out", "w", stdout);
 #endif  // ONLINE_JUDGE
-
-    // run_with_t();
     run_case();
     return 0;
 }
