@@ -41,3 +41,7 @@ ReflowComments: false             # don't touch your ASCII-art comments
 # --- Misc ---
 SortIncludes: false               # keep #include order (bits/stdc++.h first)
 IncludeBlocks: Preserve
+
+# --- Loop macros from template.cpp: format them like a real "for" ---
+ForEachMacros: [FOR1, FOR2, FOR3, FOR4, EACH, rep, REP, forn]
+SpaceBeforeParens: ControlStatementsExceptForEachMacros   # FOR1(i...) not FOR1 (i...)
