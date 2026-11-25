@@ -1,0 +1,26 @@
+#!/bin/sh
+# Enforce COMMIT_CONVENTION.md:  <type>(<scope>): <subject>
+
+msg_file="$1"
+first_line=$(grep -v '^#' "$msg_file" | head -n 1)
+
+# Let git's own merge / revert / fixup messages through
+case "$first_line" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+
+types='feat|fix|refactor|docs|style|test|chore'
+scope='LC|CF|CSES|practice|impl|repo'
+pattern="^($types)\\(($scope)(,($scope))*\\): .+"
+
+if ! printf '%s\n' "$first_line" | grep -Eq "$pattern"; then
+  echo "x Bad commit message: \"$first_line\"" >&2
+  echo "" >&2
+  echo "  Format : <type>(<scope>): <subject>" >&2
+  echo "  types  : feat fix refactor docs style test chore" >&2
+  echo "  scopes : LC CF CSES practice impl repo" >&2
+  echo "  example: feat(LC): 69 sqrt(x) binary search" >&2
+  echo "" >&2
+  echo "  See COMMIT_CONVENTION.md" >&2
+  exit 1
+fi

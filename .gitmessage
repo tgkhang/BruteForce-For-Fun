@@ -1,0 +1,12 @@
+
+
+# <type>(<scope>): <subject>
+#
+# types : feat fix refactor docs style test chore
+# scopes: LC CF CSES practice impl repo   (multi: LC,CSES)
+#
+# e.g.  feat(LC): 69 sqrt(x) binary search
+#       feat(CSES): sorting - stick lengths, towers
+#       feat(impl): red-black tree insert
+#
+# See COMMIT_CONVENTION.md
