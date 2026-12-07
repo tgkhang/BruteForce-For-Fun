@@ -716,6 +716,43 @@ int main() {
 
 /**
  * =================================================================================================
+ * 2086. Minimum Number of Food Buckets to Feed the Hamsters
+ * =================================================================================================
+ */
+
+// greedy: first put a bucket between two hamsters (H.H), then give each remaining hamster its own
+int minimumBuckets(string s) {
+    int n = s.length();
+    int res = 0;
+    vector<bool> dd(n, false);
+
+    // place in the middle first
+    for (int i = 1; i < n - 1; ++i) {
+        if (s[i] == '.' && s[i - 1] == 'H' && s[i + 1] == 'H' && dd[i - 1] == false && dd[i + 1] == false) {
+            res++;
+            dd[i - 1] = true;
+            dd[i + 1] = true;
+        }
+    }
+
+    // take the single hamster
+    for (int i = 0; i < n; ++i) {
+        if (s[i] == '.' || dd[i])
+            continue;
+
+        bool left = (i > 0 && s[i - 1] == '.');
+        bool right = (i < n - 1 && s[i + 1] == '.');
+
+        if (left || right)
+            res++;
+        else
+            return -1;
+    }
+    return res;
+}
+
+/**
+ * =================================================================================================
  * 2243. Calculate Digit Sum of a String
  * =================================================================================================
  */

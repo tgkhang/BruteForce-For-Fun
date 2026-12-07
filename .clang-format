@@ -16,7 +16,6 @@ NamespaceIndentation: None
 # (ColumnLimit 0 = "never wrap" wrongly splits enums: { RED,<newline> BLACK })
 ColumnLimit: 120
 
-# --- if/for/while without { } : body goes on its own line, indented ---
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
 AllowShortBlocksOnASingleLine: Empty
