@@ -178,7 +178,8 @@ string reverseWords(string s) {
     for (int i = 0; i < n; ++i) {
         if (s[i] != ' ') {
             // space
-            if (finalIndex != 0) s[finalIndex++] = ' ';
+            if (finalIndex != 0)
+                s[finalIndex++] = ' ';
             int wordStart = finalIndex;
             int j = i;
 
@@ -258,7 +259,8 @@ Output: "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"
 string basecaseHelper(int num) {
     // num< 1000
     string digit1[] = {"Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"};
-    string digitTeen[] = {"Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"};
+    string digitTeen[] = {"Ten",     "Eleven",  "Twelve",    "Thirteen", "Fourteen",
+                          "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"};
     string digit2[] = {"", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"};
 
     string res = "";
@@ -720,7 +722,7 @@ int main() {
 
 // c1: simulate with helper
 class Solution {
-   public:
+public:
     string sumDigit(string s) {
         int t = 0;
         for (auto i : s)
@@ -741,7 +743,7 @@ class Solution {
 
 // c2: sum in place, no substr
 class Solution {
-   public:
+public:
     string digitSum(string s, int k) {
         while (s.size() > k) {
             string next;
@@ -756,3 +758,28 @@ class Solution {
         return s;
     }
 };
+
+/**
+ * =================================================================================================
+ * 3561. Resulting String After Adjacent Removals
+ * =================================================================================================
+ */
+
+string resultingString(string s) {
+    string res = "";
+
+    for (char c : s) {
+        if (!res.empty()) {
+            char t = res.back();
+
+            if (abs(t - c) == 1 || abs(t - c) == 25) {
+                res.pop_back();
+                continue;
+            }
+        }
+
+        res.push_back(c);
+    }
+
+    return res;
+}
