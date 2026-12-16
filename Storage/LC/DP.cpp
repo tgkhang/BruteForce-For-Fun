@@ -352,3 +352,81 @@ int climbStairs(int n, vector<int>& cost) {
     }
     return dp[n];
 }
+
+/**
+ * =================================================================================================
+ * 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element
+ * =================================================================================================
+ */
+
+// c1: prefix/suffix runs, handle first / last / middle element separately, O(n)
+int longestSubarray(vector<int>& a) {
+    int n = a.size();
+    if (n <= 2)
+        return n;
+    vector<int> pref(n), suf(n);
+
+    // pref[i] = độ dài đoạn không giảm dài nhất kết thúc tại i.
+    pref[0] = 1;
+    for (int i = 1; i < n; ++i)
+        if (a[i] >= a[i - 1])
+            pref[i] = pref[i - 1] + 1;
+        else
+            pref[i] = 1;
+
+    // suf[i] = độ dài đoạn không giảm dài nhất bắt đầu tại i.
+    suf[n - 1] = 1;
+    for (int i = n - 2; i >= 0; --i)
+        if (a[i] <= a[i + 1])
+            suf[i] = suf[i + 1] + 1;
+        else
+            suf[i] = 1;
+
+    int ans = 1;
+    for (int i = 0; i < n; ++i)
+        ans = max(max(pref[i], suf[i]), ans);
+
+    // change first element
+    ans = max(ans, 1 + suf[1]);
+    // change last element
+    ans = max(ans, 1 + pref[n - 2]);
+
+    // change element in the middle
+    for (int i = 1; i < n - 1; ++i) {
+        if (a[i - 1] <= a[i + 1])
+            ans = max(ans, pref[i - 1] + 1 + suf[i + 1]);
+        else
+            ans = max(ans, max(pref[i - 1] + 1, suf[i + 1] + 1));
+    }
+
+    return ans;
+}
+
+// c2: same idea, one loop over the replaced index i (left/right = 0 at the borders), O(n)
+int longestNonDecreasingSubarray(vector<int>& nums) {
+    int n = nums.size();
+    if (n <= 2)
+        return n;
+
+    vector<int> pref(n, 1), suff(n, 1);
+    for (int i = 1; i < n; i++)
+        if (nums[i] >= nums[i - 1])
+            pref[i] = pref[i - 1] + 1;
+    for (int i = n - 2; i >= 0; i--)
+        if (nums[i] <= nums[i + 1])
+            suff[i] = suff[i + 1] + 1;
+
+    int ans = 1;
+    for (int i = 0; i < n; i++) {
+        int left = (i > 0) ? pref[i - 1] : 0;
+        int right = (i < n - 1) ? suff[i + 1] : 0;
+
+        if (i > 0 && i < n - 1 && nums[i - 1] > nums[i + 1]) {
+            ans = max(ans, left + 1);
+            ans = max(ans, 1 + right);
+        } else {
+            ans = max(ans, left + 1 + right);
+        }
+    }
+    return ans;
+}
