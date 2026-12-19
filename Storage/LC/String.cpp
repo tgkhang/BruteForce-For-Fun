@@ -716,6 +716,24 @@ int main() {
 
 /**
  * =================================================================================================
+ * 1961. Check If String Is a Prefix of Array
+ * =================================================================================================
+ */
+
+// concatenate words one by one, check if it ever equals s
+bool isPrefixString(string s, vector<string>& words) {
+    bool res = false;
+    string t = "";
+    for (auto i : words) {
+        t += i;
+        if (t == s) return true;
+    }
+
+    return res;
+}
+
+/**
+ * =================================================================================================
  * 2086. Minimum Number of Food Buckets to Feed the Hamsters
  * =================================================================================================
  */
